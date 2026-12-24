@@ -1,32 +1,25 @@
-<p align="center">
-  <a href="https://github.com/afnizarnur/nataicons">
-    <img src="https://user-images.githubusercontent.com/4648648/96120944-841ca180-0f19-11eb-892e-4312017f5e8b.png" width="44">
-  </a>
-</p>
-<h3 align="center">Nataicons</h3>
-
-<p align="center">
-  A fun-themed simple open source icon by the folks at <a href="https://natatoko.com">Natatoko</a>.
-</p>
-
----
-
 <div align="center">
-  <img src="https://user-images.githubusercontent.com/4648648/96269199-404a9a80-0ff4-11eb-9039-c71f1225c721.png">
+  <img src=".github/icon.svg" width="64" alt="">
+  <h1>Nataicons</h1>
+  <p>120 simple, fun icons in two sizes, for HTML, Vue and React.</p>
+  <p><a href="https://www.npmjs.com/package/nataicons">npm</a> · <a href="https://www.npmjs.com/package/@nataicons/vue">Vue</a> · <a href="https://www.npmjs.com/package/@nataicons/react">React</a> · <a href="https://github.com/afnizarnur/nataicons/issues/new/choose">Request an icon</a></p>
+  <br>
+  <img src=".github/shot.png" width="100%" alt="All the Nataicons in a grid">
 </div>
 
-## Installation
+## Install
 
-Install with npm
 ```bash
-npm install nataicons
+npm install nataicons         # SVG files and sprites
+npm install @nataicons/vue    # Vue components
+npm install @nataicons/react  # React components
 ```
 
-## Usage
+## Use
 
-### Inline
+### SVG
 
-Copy the SVGs you want to use from `icons/24x24` or `icons/20x20` inside `node_modules/nataicons` and inline them in your HTML.
+Copy an icon from `icons/24x24` or `icons/20x20` inside `node_modules/nataicons` into your HTML:
 
 ```html
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -34,83 +27,61 @@ Copy the SVGs you want to use from `icons/24x24` or `icons/20x20` inside `node_m
 </svg>
 ```
 
-### SVG Sprite
-
-Include an icon on your page with the following markup:
+Or put `nataicons-sprite.svg` in your page and point to an icon by size and name:
 
 ```html
-<svg width="24" height="24" class="custom-class">
+<svg width="24" height="24">
   <use xlink:href="#24x24--alarm"></use>
 </svg>
 ```
 
 ### Vue
 
-1. Install with npm
-```bash
-npm install @nataicons/vue
-```
-
-2. Import the icon components
-
-```js
-import { AlarmIcon, AlertIcon, NataIcon } from "nataicons/vue"
-```
-
-3. Use the icon components in your template
-
-
-```jsx
-<template>
-  <div>
-    <AlarmIcon color="red" size="24" />
-    <NataIcon name="bell" color="blue" size="32" />
-  </div>
-</template>
+```vue
 <script>
-  import { AlarmIcon } from "nataicons/vue"
-    export default {
-    components: { AlarmIcon }
-  }
-</script>
-```
+import { AlarmIcon, NataIcon } from "@nataicons/vue"
 
-You can set a custom `size` (in pixels) or use the default sizes (24px or 20px). The `color` prop allows you to change the icon color.
+export default {
+  components: { AlarmIcon, NataIcon }
+}
+</script>
+
+<template>
+  <AlarmIcon color="red" size="24" />
+  <NataIcon name="bell" color="blue" size="32" />
+</template>
+```
 
 ### React
 
-1. Install with npm
-```bash
-npm install @nataicons/react
-```
-
-2. Import the icon components
-
 ```jsx
 import { AlarmIcon, NataIcon } from "@nataicons/react"
-```
 
-3. Use the icon components in your JSX
-
-```jsx
 function MyComponent() {
   return (
     <div>
       <AlarmIcon color="red" size={24} />
       <NataIcon name="bell" color="blue" size={32} />
-    </div>  
+    </div>
   )
 }
 ```
 
-Similar to Vue, you can set a custom `size` (in pixels) or use the default sizes. The `color` prop allows you to change the icon color.
+`size` is in pixels, and `color` takes any CSS color. The icons are drawn for 24px and 20px.
 
-## Inspiration
+## Develop
 
-1. [vue-hero-icons](https://github.com/matschik/vue-hero-icons)
-2. [radix-icons](https://github.com/modulz/radix-icons)
-3. [heroicons](https://github.com/tailwindlabs/heroicons)
+```bash
+npm install
+npm run build
+```
+
+This rebuilds the SVGs, the sprites and the Vue and React components.
+
+## Credits
+
+Made with the folks at Natatoko, and inspired by [vue-hero-icons](https://github.com/matschik/vue-hero-icons), [radix-icons](https://github.com/modulz/radix-icons) and [heroicons](https://github.com/tailwindlabs/heroicons).
 
 ## License
 
-Nataicons is licensed under the [MIT License](https://github.com/afnizarnur/nataicons//tree/main/LICENSE). In short, you are free to use this icons in any personal, open-source or commercial work. Attribution is optional but appreciated.
+[MIT](LICENSE) © [Afnizar Nur Ghifari](https://afnizarnur.com). Use the icons in any personal, open-source or commercial work. Credit is optional but appreciated.
